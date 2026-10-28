@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F7F8FC"
+    tools:context=".PetProfileActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Профиль питомца"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#25324B" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:text="Расскажите о своей кошке или собаке"
+            android:textSize="16sp"
+            android:textColor="#5C6475" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/editPetName"
+            android:text="Кличка *"
+            android:textColor="#25324B"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/editPetName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:hint="Например, Барсик"
+            android:inputType="textCapWords"
+            android:maxLength="50"
+            android:maxLines="1"
+            android:textColor="#25324B"
+            android:textColorHint="#667085" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Вид питомца *"
+            android:textColor="#25324B"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/groupSpecies"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/radioCat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="Кошка"
+                android:textColor="#25324B" />
+
+            <RadioButton
+                android:id="@+id/radioDog"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:minHeight="48dp"
+                android:text="Собака"
+                android:textColor="#25324B" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@id/editPetBreed"
+            android:text="Порода"
+            android:textColor="#25324B"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/editPetBreed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:hint="Необязательно"
+            android:inputType="textCapSentences"
+            android:maxLength="100"
+            android:maxLines="1"
+            android:textColor="#25324B"
+            android:textColorHint="#667085" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Дата рождения"
+            android:textColor="#25324B"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/buttonBirthDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="Выбрать дату"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@id/editPetWeight"
+            android:text="Вес, кг"
+            android:textColor="#25324B"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/editPetWeight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:hint="Например, 4.5"
+            android:inputType="numberDecimal"
+            android:maxLength="10"
+            android:maxLines="1"
+            android:textColor="#25324B"
+            android:textColorHint="#667085" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="* Обязательные поля"
+            android:textColor="#5C6475"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/buttonCheckProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="48dp"
+            android:text="Проверить данные"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/buttonCancel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="Отмена"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+</ScrollView>

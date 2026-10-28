@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F7F8FC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Новое событие"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#25324B" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Добавьте запись об уходе за питомцем"
+            android:textSize="16sp"
+            android:textColor="#5C6475" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Категория *"
+            android:textColor="#25324B"
+            android:textSize="16sp" />
+
+        <Spinner
+            android:id="@+id/spinnerEventType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:contentDescription="Категория события" />
+
+        <EditText
+            android:id="@+id/editEventTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="48dp"
+            android:hint="Название события *"
+            android:inputType="textCapSentences"
+            android:maxLength="100"
+            android:maxLines="1"
+            android:textColor="#25324B"
+            android:textColorHint="#667085" />
+
+        <Button
+            android:id="@+id/buttonEventDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/buttonEventTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAllCaps="false" />
+
+        <EditText
+            android:id="@+id/editEventDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="100dp"
+            android:gravity="top"
+            android:hint="Описание — необязательно"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLength="1000"
+            android:textColor="#25324B"
+            android:textColorHint="#667085" />
+
+        <EditText
+            android:id="@+id/editEventWeight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="48dp"
+            android:hint="Вес, кг *"
+            android:inputType="numberDecimal"
+            android:maxLength="10"
+            android:textColor="#25324B"
+            android:textColorHint="#667085"
+            android:visibility="gone" />
+
+        <EditText
+            android:id="@+id/editEventDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="48dp"
+            android:hint="Длительность, мин — необязательно"
+            android:inputType="number"
+            android:maxLength="6"
+            android:textColor="#25324B"
+            android:textColorHint="#667085"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="* Обязательные поля. Дата и время по умолчанию — текущие."
+            android:textColor="#5C6475"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/buttonSaveEvent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="48dp"
+            android:text="Сохранить"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/buttonCancelEvent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="Отмена"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+</ScrollView>
