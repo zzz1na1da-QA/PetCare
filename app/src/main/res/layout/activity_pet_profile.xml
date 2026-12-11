@@ -155,7 +155,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:minHeight="48dp"
-            android:text="Проверить данные"
+            android:text="Сохранить профиль"
             android:textAllCaps="false" />
 
         <Button

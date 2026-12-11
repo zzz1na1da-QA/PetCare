@@ -4,8 +4,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
     android:background="#F7F8FC"
+    android:fillViewport="true"
     tools:context=".MainActivity">
 
     <LinearLayout
@@ -47,18 +47,20 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/textPetName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Профиль пока не сохранён"
+                android:text="Загрузка профиля..."
                 android:textColor="#25324B"
                 android:textSize="18sp" />
 
             <TextView
+                android:id="@+id/textPetInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Укажите кличку, вид и другие сведения о вашей кошке или собаке."
+                android:text="Получаем сведения о питомце."
                 android:textColor="#5C6475"
                 android:textSize="16sp" />
 
@@ -83,28 +85,62 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/textTodayCount"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Здесь появятся записи о кормлении, активности, уходе, здоровье и весе питомца."
+            android:text="Сегодня: загрузка…"
+            android:textColor="#25324B"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textLastAdded"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingExtra="4dp"
+            android:text="Последнее добавленное: загрузка…"
             android:textColor="#5C6475"
             android:textSize="16sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Откройте профиль питомца или посмотрите демонстрационный журнал событий."
+            android:layout_marginTop="20dp"
+            android:text="Последние события"
+            android:textColor="#25324B"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textRecentEvents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingExtra="4dp"
+            android:text="Загрузка событий…"
             android:textColor="#5C6475"
-            android:textSize="14sp" />
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/buttonQuickAddEvent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="48dp"
+            android:text="Добавить событие"
+            android:textAllCaps="false" />
+
         <Button
             android:id="@+id/buttonOpenEvents"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:minHeight="48dp"
             android:text="Открыть журнал"
             android:textAllCaps="false" />
 
     </LinearLayout>
+
 </ScrollView>

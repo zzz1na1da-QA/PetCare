@@ -18,6 +18,8 @@ import java.util.Locale;
 public class PetEventAdapter
         extends RecyclerView.Adapter<PetEventAdapter.EventViewHolder> {
 
+    public static final String EXTRA_EVENT_ID = "event_id";
+
     private final List<PetEvent> events = new ArrayList<>();
 
     private final SimpleDateFormat dateFormat = new SimpleDateFormat(
@@ -71,21 +73,19 @@ public class PetEventAdapter
                     EventDetailsActivity.class
             );
 
+            intent.putExtra(EXTRA_EVENT_ID, (long) event.getId());
             intent.putExtra(
                     EventDetailsActivity.EXTRA_CATEGORY,
                     event.getCategory()
             );
-
             intent.putExtra(
                     EventDetailsActivity.EXTRA_TITLE,
                     event.getTitle()
             );
-
             intent.putExtra(
                     EventDetailsActivity.EXTRA_DESCRIPTION,
                     event.getDescription()
             );
-
             intent.putExtra(
                     EventDetailsActivity.EXTRA_TIME,
                     event.getEventTimeMillis()

@@ -2,16 +2,14 @@ package com.example.petcare;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -20,11 +18,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collections;
 import java.util.List;
 
 public class EventListActivity extends AppCompatActivity {
+
+    private static final String TAG = "EventListActivity";
+    private static final String ALL_CATEGORIES = "Все категории";
 
     private final List<PetEvent> allEvents = new ArrayList<>();
 
@@ -33,59 +32,13 @@ public class EventListActivity extends AppCompatActivity {
     private TextView textEmptyEvents;
     private Spinner spinnerCategory;
 
-    private final ActivityResultLauncher<Intent> addEventLauncher =
-            registerForActivityResult(
-                    new ActivityResultContracts.StartActivityForResult(),
-                    result -> {
-                        if (result.getResultCode() != RESULT_OK
-                                || result.getData() == null) {
-                            return;
-                        }
+    private PetCareDatabase database;
 
-                        Intent data = result.getData();
+    private boolean loading = true;
+    private boolean loadFailed = false;
 
-                        String category = data.getStringExtra(
-                                AddEditEventActivity.EXTRA_CATEGORY
-                        );
-
-                        String title = data.getStringExtra(
-                                AddEditEventActivity.EXTRA_TITLE
-                        );
-
-                        String description = data.getStringExtra(
-                                AddEditEventActivity.EXTRA_DESCRIPTION
-                        );
-
-                        long time = data.getLongExtra(
-                                AddEditEventActivity.EXTRA_TIME,
-                                System.currentTimeMillis()
-                        );
-
-                        if (category == null || title == null) {
-                            return;
-                        }
-
-                        PetEvent newEvent = new PetEvent(
-                                category,
-                                title,
-                                description == null ? "" : description,
-                                time
-                        );
-
-                        allEvents.add(newEvent);
-                        sortEvents();
-
-                        spinnerCategory.setSelection(0);
-                        filterEvents("Все категории");
-                        recyclerEvents.scrollToPosition(0);
-
-                        Toast.makeText(
-                                this,
-                                "Событие добавлено в текущий журнал",
-                                Toast.LENGTH_SHORT
-                        ).show();
-                    }
-            );
+    // Позволяет игнорировать устаревший результат загрузки.
+    private int loadRequestId = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -116,14 +69,12 @@ public class EventListActivity extends AppCompatActivity {
         textEmptyEvents = findViewById(R.id.textEmptyEvents);
         spinnerCategory = findViewById(R.id.spinnerEventCategory);
 
-        adapter = new PetEventAdapter();
+        database = PetCareDatabase.getInstance(this);
 
-        recyclerEvents.setLayoutManager(
-                new LinearLayoutManager(this)
-        );
+        adapter = new PetEventAdapter();
+        recyclerEvents.setLayoutManager(new LinearLayoutManager(this));
         recyclerEvents.setAdapter(adapter);
 
-        createDemoEvents();
         setupCategoryFilter();
 
         findViewById(R.id.buttonAddEvent)
@@ -132,19 +83,24 @@ public class EventListActivity extends AppCompatActivity {
                             EventListActivity.this,
                             AddEditEventActivity.class
                     );
-
-                    addEventLauncher.launch(intent);
+                    startActivity(intent);
                 });
 
         findViewById(R.id.buttonBack)
                 .setOnClickListener(view -> finish());
 
-        filterEvents("Все категории");
+        renderEvents();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadEvents();
     }
 
     private void setupCategoryFilter() {
         String[] categories = {
-                "Все категории",
+                ALL_CATEGORIES,
                 "Кормление",
                 "Активность",
                 "Уход",
@@ -174,73 +130,106 @@ public class EventListActivity extends AppCompatActivity {
                             int position,
                             long id
                     ) {
-                        filterEvents(categories[position]);
+                        renderEvents();
                     }
 
                     @Override
                     public void onNothingSelected(AdapterView<?> parent) {
-                        filterEvents("Все категории");
+                        renderEvents();
                     }
                 }
         );
     }
 
-    private void createDemoEvents() {
-        allEvents.clear();
+    private void loadEvents() {
+        int requestId = ++loadRequestId;
 
-        allEvents.add(new PetEvent(
-                "Кормление",
-                "Утреннее кормление",
-                "Демонстрационная запись: сухой корм, 50 г.",
-                demoTime(27, 8, 0)
-        ));
+        loading = true;
+        loadFailed = false;
+        renderEvents();
 
-        allEvents.add(new PetEvent(
-                "Активность",
-                "Игра с питомцем",
-                "Демонстрационная запись: игра с мячиком, 20 минут.",
-                demoTime(27, 12, 30)
-        ));
+        PetCareDatabase.databaseExecutor.execute(() -> {
+            try {
+                List<PetEventEntity> storedEvents =
+                        database.petEventDao().getAll();
 
-        allEvents.add(new PetEvent(
-                "Уход",
-                "Расчёсывание",
-                "Демонстрационная запись: уход за шерстью.",
-                demoTime(26, 19, 0)
-        ));
+                List<PetEvent> loadedEvents = new ArrayList<>();
 
-        allEvents.add(new PetEvent(
-                "Вес",
-                "Контроль веса",
-                "Демонстрационная запись: вес питомца — 4 кг.",
-                demoTime(25, 10, 0)
-        ));
+                for (PetEventEntity entity : storedEvents) {
+                    loadedEvents.add(
+                            new PetEvent(
+                                    entity.id,
+                                    entity.category,
+                                    entity.title,
+                                    entity.description == null
+                                            ? ""
+                                            : entity.description,
+                                    entity.eventTimeMillis
+                            )
+                    );
+                }
 
-        sortEvents();
+                runOnUiThread(() -> {
+                    if (isFinishing()
+                            || isDestroyed()
+                            || requestId != loadRequestId) {
+                        return;
+                    }
+
+                    allEvents.clear();
+                    allEvents.addAll(loadedEvents);
+
+                    loading = false;
+                    loadFailed = false;
+                    renderEvents();
+                });
+
+            } catch (Exception exception) {
+                Log.e(TAG, "Не удалось загрузить события", exception);
+
+                runOnUiThread(() -> {
+                    if (isFinishing()
+                            || isDestroyed()
+                            || requestId != loadRequestId) {
+                        return;
+                    }
+
+                    loading = false;
+                    loadFailed = true;
+                    renderEvents();
+                });
+            }
+        });
     }
 
-    private void sortEvents() {
-        Collections.sort(
-                allEvents,
-                (first, second) -> Long.compare(
-                        second.getEventTimeMillis(),
-                        first.getEventTimeMillis()
-                )
-        );
-    }
+    private void renderEvents() {
+        if (loading) {
+            recyclerEvents.setVisibility(View.GONE);
+            textEmptyEvents.setText("Загрузка событий...");
+            textEmptyEvents.setVisibility(View.VISIBLE);
+            return;
+        }
 
-    private long demoTime(int day, int hour, int minute) {
-        Calendar calendar = Calendar.getInstance();
-        calendar.clear();
-        calendar.set(2026, Calendar.OCTOBER, day, hour, minute);
-        return calendar.getTimeInMillis();
-    }
+        if (loadFailed) {
+            recyclerEvents.setVisibility(View.GONE);
+            textEmptyEvents.setText(
+                    "Не удалось загрузить события. "
+                            + "Вернитесь на главный экран "
+                            + "и откройте журнал снова."
+            );
+            textEmptyEvents.setVisibility(View.VISIBLE);
+            return;
+        }
 
-    private void filterEvents(String category) {
+        Object selectedItem = spinnerCategory.getSelectedItem();
+        String category = selectedItem == null
+                ? ALL_CATEGORIES
+                : selectedItem.toString();
+
         List<PetEvent> filtered = new ArrayList<>();
 
         for (PetEvent event : allEvents) {
-            if ("Все категории".equals(category)
+            if (ALL_CATEGORIES.equals(category)
                     || category.equals(event.getCategory())) {
                 filtered.add(event);
             }
@@ -248,14 +237,22 @@ public class EventListActivity extends AppCompatActivity {
 
         adapter.setEvents(filtered);
 
-        boolean empty = filtered.isEmpty();
+        if (filtered.isEmpty()) {
+            recyclerEvents.setVisibility(View.GONE);
+            textEmptyEvents.setVisibility(View.VISIBLE);
 
-        textEmptyEvents.setVisibility(
-                empty ? View.VISIBLE : View.GONE
-        );
-
-        recyclerEvents.setVisibility(
-                empty ? View.GONE : View.VISIBLE
-        );
+            if (allEvents.isEmpty()) {
+                textEmptyEvents.setText(
+                        "Пока нет событий. Добавьте первую запись."
+                );
+            } else {
+                textEmptyEvents.setText(
+                        "В этой категории пока нет событий."
+                );
+            }
+        } else {
+            textEmptyEvents.setVisibility(View.GONE);
+            recyclerEvents.setVisibility(View.VISIBLE);
+        }
     }
 }

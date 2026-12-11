@@ -74,10 +74,30 @@
             android:textIsSelectable="true" />
 
         <Button
-            android:id="@+id/buttonDetailsBack"
+            android:id="@+id/buttonDetailsEdit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
+            android:minHeight="48dp"
+            android:text="Редактировать"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/buttonDetailsDelete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:backgroundTint="#B3261E"
+            android:text="Удалить запись"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/buttonDetailsBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:minHeight="48dp"
             android:text="Назад к журналу"
             android:textAllCaps="false" />
